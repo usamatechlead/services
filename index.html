@@ -1039,6 +1039,99 @@
         }
 
         /* ═══════════════════════════════════════════════
+           SHIPPED GAMES / PROJECTS
+        ═══════════════════════════════════════════════ */
+        .projects-filter {
+            display: flex; gap: 0.6rem; margin-bottom: 2.5rem;
+            flex-wrap: wrap; justify-content: center;
+        }
+        .filter-btn {
+            padding: 0.5rem 1.4rem; border-radius: 100px;
+            border: 1px solid var(--border-color); background: transparent;
+            color: var(--text-secondary); font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; transition: all 0.3s; font-family: inherit;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-1); color: #fff;
+            border-color: transparent; box-shadow: 0 4px 20px rgba(139,92,246,0.3);
+        }
+        .project-featured {
+            display: flex; align-items: center; gap: 2rem;
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: var(--radius); padding: 2rem; margin-bottom: 2rem;
+            transition: all 0.35s; text-decoration: none; color: inherit;
+            position: relative; overflow: hidden;
+        }
+        .project-featured::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 3px; background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .project-featured:hover {
+            border-color: var(--border-hover); transform: translateY(-4px);
+            box-shadow: var(--glow-strong);
+        }
+        .project-featured:hover::before { opacity: 1; }
+        .project-featured-icon {
+            width: 80px; height: 80px; border-radius: 20px;
+            background: linear-gradient(135deg, rgba(236,72,153,0.15), rgba(139,92,246,0.15));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.2rem; flex-shrink: 0;
+        }
+        .project-featured-info h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.3rem; }
+        .project-featured-info p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+        .project-featured-tags { display: flex; gap: 0.4rem; margin-top: 0.8rem; flex-wrap: wrap; }
+        .projects-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem;
+        }
+        .project-card {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 14px; padding: 1.1rem 1.3rem;
+            display: flex; align-items: center; gap: 0.9rem;
+            transition: all 0.3s; text-decoration: none; color: inherit;
+        }
+        .project-card:hover {
+            border-color: var(--border-hover); transform: translateY(-3px);
+            box-shadow: var(--glow-purple);
+        }
+        .project-card-icon {
+            width: 42px; height: 42px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0;
+        }
+        .project-card-info { flex: 1; min-width: 0; }
+        .project-card-info h4 {
+            font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .project-card-meta { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+        .platform-badge {
+            padding: 0.12rem 0.45rem; border-radius: 4px;
+            font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .platform-badge.android { background: rgba(34,197,94,0.12); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+        .platform-badge.ios { background: rgba(6,182,212,0.12); color: #22d3ee; border: 1px solid rgba(6,182,212,0.2); }
+        .platform-badge.web { background: rgba(249,115,22,0.12); color: #f97316; border: 1px solid rgba(249,115,22,0.2); }
+        .genre-tag-sm { font-size: 0.65rem; color: var(--text-muted); font-weight: 500; }
+        .project-card-arrow { color: var(--text-muted); font-size: 0.9rem; flex-shrink: 0; transition: color 0.3s; }
+        .project-card:hover .project-card-arrow { color: var(--accent-1); }
+        .dev-accounts {
+            display: flex; gap: 1rem; margin-top: 2.5rem;
+            justify-content: center; flex-wrap: wrap;
+        }
+        .dev-account-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.7rem 1.6rem; border-radius: 100px;
+            border: 1px solid var(--border-color); background: var(--bg-card);
+            color: var(--text-secondary); font-size: 0.82rem; font-weight: 600;
+            text-decoration: none; transition: all 0.3s;
+        }
+        .dev-account-btn:hover {
+            border-color: var(--accent-1); color: var(--text-primary);
+            background: rgba(139,92,246,0.08); transform: translateY(-2px);
+        }
+
+        /* ═══════════════════════════════════════════════
            ANIMATIONS
         ═══════════════════════════════════════════════ */
         @keyframes fadeInUp {
@@ -1129,6 +1222,7 @@
             <li><a href="#why-me">Why Me</a></li>
             <li><a href="#process">Process</a></li>
             <li><a href="#skills">Tech Stack</a></li>
+            <li><a href="#projects">Portfolio</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="mailto:usama.techlead@gmail.com" class="nav-cta">Hire Me</a></li>
         </ul>
@@ -1489,6 +1583,219 @@
     </div>
 </section>
 
+<!-- ═══ SHIPPED GAMES / PORTFOLIO ═══ -->
+<section class="section" id="projects">
+    <div class="section-inner">
+        <div class="section-header fade-in" style="text-align: center;">
+            <div class="section-label">// Proven Track Record</div>
+            <h2 class="section-title">Shipped <span class="gradient-text">Games</span></h2>
+            <p style="font-size: 1rem; color: var(--text-secondary); margin-top: 0.8rem; max-width: 600px; margin-left: auto; margin-right: auto;">50+ successful titles delivered across Android, iOS, WebGL, and Web platforms for various clients and studios.</p>
+        </div>
+
+        <div class="studio-featured-grid fade-in" style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2.5rem;">
+            <a href="https://play.google.com/store/apps/dev?id=7763204046331663699&hl=en" target="_blank" class="project-featured" style="flex: 1 1 300px; margin-bottom: 0; padding: 1.5rem; gap: 1.2rem;">
+                <div class="project-featured-icon" style="width: 60px; height: 60px; font-size: 1.6rem; background: rgba(34,197,94,0.15); border-radius: 14px;">🎮</div>
+                <div class="project-featured-info">
+                    <h3 style="font-size: 1.15rem;">BraveJackals</h3>
+                    <p style="font-size: 0.85rem; margin-top: 0.2rem;">Primary catalogue of published Android games and applications on the official Google Play store.</p>
+                </div>
+            </a>
+            <a href="https://play.google.com/store/apps/dev?id=4824438668789534923" target="_blank" class="project-featured" style="flex: 1 1 300px; margin-bottom: 0; padding: 1.5rem; gap: 1.2rem;">
+                <div class="project-featured-icon" style="width: 60px; height: 60px; font-size: 1.6rem; background: rgba(34,197,94,0.15); border-radius: 14px;">🕹️</div>
+                <div class="project-featured-info">
+                    <h3 style="font-size: 1.15rem;">BuggiesBros</h3>
+                    <p style="font-size: 0.85rem; margin-top: 0.2rem;">Additional published action, simulation, and casual titles.</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="projects-filter fade-in">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="android">Android</button>
+            <button class="filter-btn" data-filter="ios">iOS</button>
+            <button class="filter-btn" data-filter="web">Web / Other</button>
+        </div>
+
+        <!-- Featured: MetaMuto -->
+        <a href="https://metamuto.com/" target="_blank" class="project-featured fade-in" data-platform="web">
+            <div class="project-featured-icon">🌐</div>
+            <div class="project-featured-info">
+                <h3>MetaMuto Metaverse</h3>
+                <p>Architected and developed a full-scale Metaverse platform from the ground up, engineering core mechanics, interactive VR systems, and robust multiplayer networking.</p>
+                <div class="project-featured-tags">
+                    <span class="skill-tag">Metaverse</span>
+                    <span class="skill-tag">Unity 3D</span>
+                    <span class="skill-tag">Multiplayer</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+            <a href="https://play.google.com/store/apps/details?id=com.DefaultCompany.RuffyWorld" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(34,197,94,0.12);">🐾</div>
+                <div class="project-card-info">
+                    <h4>Ruffy World</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">Adventure</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.mizo.robot.fps.shooting.game" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(239,68,68,0.12);">🤖</div>
+                <div class="project-card-info">
+                    <h4>FPS Robot Shooting Games</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">FPS / Action</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.mizo.fps.shooting.strike" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(239,68,68,0.12);">🎯</div>
+                <div class="project-card-info">
+                    <h4>FPS Shooting Strike</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">FPS / Action</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.mizo.modern.fps.shooting.game" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(239,68,68,0.12);">🔫</div>
+                <div class="project-card-info">
+                    <h4>Modern FPS Shooting Game</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">FPS / Action</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.mizo.robot.fps.shooting.strike" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(239,68,68,0.12);">🤖</div>
+                <div class="project-card-info">
+                    <h4>FPS Robot Shooting: Gun Games</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">FPS / Action</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.mizo.real.gangster.crime.games" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(249,115,22,0.12);">🏙️</div>
+                <div class="project-card-info">
+                    <h4>Vegas Gangster Crime Simulator</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">Open World</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.buntoo.lion.robot.transformation.game" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(249,115,22,0.12);">🦁</div>
+                <div class="project-card-info">
+                    <h4>Lion Robot Transform Game</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">Action / Transform</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.buntoo.drone.robot.transformation" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(6,182,212,0.12);">🚁</div>
+                <div class="project-card-info">
+                    <h4>Drone Robot Car Game</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">Action / Transform</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.cradley.bee.robot.games" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(234,179,8,0.12);">🐝</div>
+                <div class="project-card-info">
+                    <h4>Bee Robot Car Transformation</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">Action / Transform</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.blockot.frontline.assault.action" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(239,68,68,0.12);">⚔️</div>
+                <div class="project-card-info">
+                    <h4>Impossible Assault Mission</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">FPS / Military</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.gt.virtual.dad.family.simulator.real.mother.hero" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(34,197,94,0.12);">🏠</div>
+                <div class="project-card-info">
+                    <h4>Virtual Family – Happy Dad Mom</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">Simulation</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.gt.family.life.happy.mother.health.care" target="_blank" class="project-card fade-in" data-platform="android">
+                <div class="project-card-icon" style="background:rgba(236,72,153,0.12);">❤️</div>
+                <div class="project-card-info">
+                    <h4>Happy Family Life Dad Mom Care</h4>
+                    <div class="project-card-meta"><span class="platform-badge android">Android</span><span class="genre-tag-sm">Simulation</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://apps.apple.com/ag/app/soccer-team-transport-bus-sim/id1401802814" target="_blank" class="project-card fade-in" data-platform="ios">
+                <div class="project-card-icon" style="background:rgba(6,182,212,0.12);">⚽</div>
+                <div class="project-card-info">
+                    <h4>Soccer Teams Bus Transport</h4>
+                    <div class="project-card-meta"><span class="platform-badge ios">iOS</span><span class="genre-tag-sm">Sports / Simulation</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://apps.apple.com/ag/app/scary-hospital-escape-horror/id1393922302" target="_blank" class="project-card fade-in" data-platform="ios">
+                <div class="project-card-icon" style="background:rgba(139,92,246,0.12);">👻</div>
+                <div class="project-card-info">
+                    <h4>Scary Hospital Escape – Horror</h4>
+                    <div class="project-card-meta"><span class="platform-badge ios">iOS</span><span class="genre-tag-sm">Horror</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://apps.apple.com/sa/app/supermarket-cashier-girl-games/id1599458945" target="_blank" class="project-card fade-in" data-platform="ios">
+                <div class="project-card-icon" style="background:rgba(6,182,212,0.12);">🛒</div>
+                <div class="project-card-info">
+                    <h4>Super Market Cashier Girl Games</h4>
+                    <div class="project-card-meta"><span class="platform-badge ios">iOS</span><span class="genre-tag-sm">Casual</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://apps.apple.com/sa/app/airport-security-border-police/id1609617839" target="_blank" class="project-card fade-in" data-platform="ios">
+                <div class="project-card-icon" style="background:rgba(6,182,212,0.12);">✈️</div>
+                <div class="project-card-info">
+                    <h4>Airport Security – Border Control</h4>
+                    <div class="project-card-meta"><span class="platform-badge ios">iOS</span><span class="genre-tag-sm">Simulation</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://apps.apple.com/ag/app/penguins-io/id1438483081" target="_blank" class="project-card fade-in" data-platform="ios">
+                <div class="project-card-icon" style="background:rgba(6,182,212,0.12);">🐧</div>
+                <div class="project-card-info">
+                    <h4>Penguins.io</h4>
+                    <div class="project-card-meta"><span class="platform-badge ios">iOS</span><span class="genre-tag-sm">.io / Multiplayer</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://apps.apple.com/ag/app/flying-jetski-simulator-2018/id1296210336" target="_blank" class="project-card fade-in" data-platform="ios">
+                <div class="project-card-icon" style="background:rgba(6,182,212,0.12);">🚤</div>
+                <div class="project-card-info">
+                    <h4>Flying Jetski Simulator 2018</h4>
+                    <div class="project-card-meta"><span class="platform-badge ios">iOS</span><span class="genre-tag-sm">Racing / Simulation</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://www.youtube.com/watch?v=knCikZZA_yg" target="_blank" class="project-card fade-in" data-platform="web">
+                <div class="project-card-icon" style="background:rgba(236,72,153,0.12);">🧜</div>
+                <div class="project-card-info">
+                    <h4>Mermaid Simulator</h4>
+                    <div class="project-card-meta"><span class="platform-badge web">Video</span><span class="genre-tag-sm">Fantasy / Simulation</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+            <a href="https://apps.apple.com/ag/app/scary-hospital-escape-horror/id1393922302" target="_blank" class="project-card fade-in" data-platform="ios">
+                <div class="project-card-icon" style="background:rgba(139,92,246,0.12);">💎</div>
+                <div class="project-card-info">
+                    <h4>Infinity Mystical Stone – Horror</h4>
+                    <div class="project-card-meta"><span class="platform-badge ios">iOS</span><span class="genre-tag-sm">Horror / Mystery</span></div>
+                </div>
+                <span class="project-card-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
 <!-- ═══ CTA BANNER ═══ -->
 <div class="cta-banner">
     <div class="cta-inner fade-in">
@@ -1496,7 +1803,7 @@
         <p>Tell me about your project — scope, platforms, timeline. I'll respond within 24 hours with an honest assessment and a clear path forward.</p>
         <div class="cta-actions">
             <a href="mailto:usama.techlead@gmail.com?subject=Freelance%20Game%20Project%20Inquiry&body=Hi%20Usama%2C%0A%0AI%20have%20a%20game%20project%20I%27d%20like%20to%20discuss.%0A%0AProject%20Type%3A%20%0APlatform(s)%3A%20%0ATimeline%3A%20%0ABudget%20Range%3A%20%0A%0ABrief%20Description%3A%0A" class="btn-primary" id="cta-email">📬 Send Project Brief</a>
-            <a href="https://linkedin.com/in/muhammad-usama-altaf-b28745b6" target="_blank" class="btn-secondary" id="cta-linkedin">💼 Connect on LinkedIn</a>
+            <a href="https://linkedin.com/in/muhammad-usama-b28745b6" target="_blank" class="btn-secondary" id="cta-linkedin">💼 Connect on LinkedIn</a>
         </div>
     </div>
 </div>
@@ -1523,7 +1830,7 @@
                     <div class="contact-value">+92-324-4146267</div>
                 </div>
             </a>
-            <a href="https://linkedin.com/in/muhammad-usama-altaf-b28745b6" target="_blank" class="contact-item fade-in" id="contact-linkedin">
+            <a href="https://linkedin.com/in/muhammad-usama-b28745b6" target="_blank" class="contact-item fade-in" id="contact-linkedin">
                 <div class="contact-icon">💼</div>
                 <div>
                     <div class="contact-label">LinkedIn</div>
@@ -1723,6 +2030,22 @@
                 e.preventDefault();
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
+        });
+    });
+
+    // ─── Project Filter Logic ───
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.getAttribute('data-filter');
+            document.querySelectorAll('.project-card, .project-featured').forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-platform') === filter) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
         });
     });
 </script>
